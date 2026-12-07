@@ -1,6 +1,6 @@
 # MiLES-FX Early Beta Application Form
 
-Static application form hosted on **GitHub Pages** with a free, zero-branding **Google Sheets** backend via Google Apps Script.
+Static application form hosted on **GitHub Pages**, zero-branding **Google Sheets** backend via Google Apps Script.
 
 ## Setup Instructions
 
