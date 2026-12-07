@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MilES-FX | Early BETA</title>
+  <meta name="description" content="Apply for early beta access to MiLES-FX — a GPU-accelerated, node-based FX multi-solver for Blender." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MilES-FX | Early BETA" />
+  <meta property="og:description" content="Apply for early beta access to MiLES-FX for Blender." />
+  <meta property="og:image" content="MILES.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MilES-FX | Early BETA" />
+  <meta name="twitter:description" content="Apply for early beta access to MiLES-FX for Blender." />
+  <link rel="icon" type="image/jpeg" href="MILES.jpg" />
+  <style>
+    :root {
+      --bg: #1a1917;
+      --text: #dfdfde;
+      --text-muted: #a0a09e;
+      --accent: #527452;
+      --btn-bg: #507353;
+      --btn-hover: #415c41;
+      --input-bg: rgba(255, 255, 255, 0.055);
+      --input-border: rgba(217, 217, 216, 0.16);
+      --focus-ring: rgba(122, 148, 122, 0.36);
+      --error: #c97077;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+    }
+
+    .wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .intro {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .intro p { margin-bottom: 10px; }
+
+    .intro ul {
+      margin: 6px 0 12px 20px;
+      color: var(--text);
+    }
+
+    .intro li { margin-bottom: 4px; }
+
+    .field { margin-bottom: 26px; }
+
+    .field-label {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .req {
+      color: var(--text-muted);
+      margin-left: 3px;
+    }
+
+    .hint {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: -4px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      max-width: 340px;
+      height: 38px;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #5d5c5b;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    /* Radio Cards (A / B style) */
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 220px;
+    }
+
+    .radio-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 7px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14.5px;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .radio-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .radio-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-card:has(input:checked) {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+      background: rgba(82, 116, 82, 0.16);
+    }
+
+    .badge-letter {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .radio-card:has(input:checked) .badge-letter {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Checkboxes */
+    .check-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      border-radius: 4px;
+      border: 1px solid rgba(217, 217, 216, 0.3);
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 5px;
+      height: 10px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .other-input {
+      margin-top: 8px;
+      margin-left: 27px;
+      display: none;
+    }
+
+    /* Agreement Box (Page 2) */
+    .agreement-box {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .agreement-box h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .agreement-box p { margin-bottom: 10px; }
+
+    .agreement-box ul {
+      margin: 4px 0 12px 22px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--btn-bg);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover { background: var(--btn-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 13.5px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Thank-You Socials */
+    .socials {
+      margin: 20px 0;
+      padding: 16px 18px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .socials a {
+      color: #8ab88a;
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+
+    .socials a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <img
+      src="MILES.jpg"
+      onerror="this.onerror=null;this.src='https://storage.tally.so/85a5fee0-bca9-436b-880f-e81084b12e22/MILES.jpg';"
+      alt="MiLES-FX Logo"
+      class="logo"
+    />
+
+    <form id="betaForm" novalidate>
+      <input type="hidden" name="primary_use_case" id="hiddenUseCase" />
+      <input type="hidden" name="planned_usage" id="hiddenPlannedUsage" />
+
+      <!-- PAGE 1: APPLICATION -->
+      <section id="page-1" class="page active">
+        <h1>MilES-FX | Early BETA</h1>
+
+        <div class="intro">
+          <p>Apply for early access to the MiLES-FX Beta. Because slots are limited, submission does not guarantee immediate approval.</p>
+          <p>We review applications based on factors such as:</p>
+          <ul>
+            <li>Your portfolio, showreel, or previous FX and simulation work</li>
+            <li>Your reach, followers, or active presence in Blender communities, forums, and social platforms</li>
+            <li>Hardware compatibility and planned project use cases</li>
+          </ul>
+          <p>Even if you don’t have a huge following, an FX-heavy reel, or years of experience, please apply anyway—we are intentionally reserving spots for beginners, everyday Blender artists, and hobbyists to ensure MiLES-FX is intuitive and stable for everyone.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="name">Name<span class="req">*</span></label>
+          <input id="name" name="name" type="text" required />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="email">Email Address<span class="req">*</span></label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="portfolio">Portfolio / Social Media Link (YouTube, Instagram, X, ArtStation, Facebook, Discord, Reddit, etc.)<span class="req">*</span></label>
+          <p class="hint">Share your primary portfolio, showreel, or active social page so we can review your work and reach.</p>
+          <textarea id="portfolio" name="portfolio" placeholder="https://youtube.com/@yourchannel or Instagram / ArtStation link" required></textarea>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Operating System<span class="req">*</span></span>
+          <div class="radio-stack">
+            <label class="radio-card">
+              <input type="radio" name="os" value="Windows 10" required />
+              <span class="badge-letter">A</span>
+              <span>Windows 10</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="os" value="Windows 11" required />
+              <span class="badge-letter">B</span>
+              <span>Windows 11</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="gpu">GPU Model<span class="req">*</span></label>
+          <input id="gpu" name="gpu" type="text" placeholder="e.g. NVIDIA RTX 4090" required />
+        </div>
+
+        <div class="field">
+          <span class="field-label">Blender Version<span class="req">*</span></span>
+          <div class="radio-stack">
+            <label class="radio-card">
+              <input type="radio" name="blender_version" value="Blender 5.2 LTS" required />
+              <span class="badge-letter">A</span>
+              <span>Blender 5.2 LTS</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="blender_version" value="Blender 5.3" required />
+              <span class="badge-letter">B</span>
+              <span>Blender 5.3</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Primary Use Case<span class="req">*</span></span>
+          <div class="check-stack" id="useCaseGroup">
+            <label class="check-item"><input type="checkbox" value="Destruction / RBD" /><span>Destruction / RBD</span></label>
+            <label class="check-item"><input type="checkbox" value="Fracturing" /><span>Fracturing</span></label>
+            <label class="check-item"><input type="checkbox" value="Grains / Cloth" /><span>Grains / Cloth</span></label>
+            <label class="check-item"><input type="checkbox" value="Ragdolls / Crowds" /><span>Ragdolls / Crowds</span></label>
+            <label class="check-item"><input type="checkbox" value="Procedural Growth" /><span>Procedural Growth</span></label>
+            <label class="check-item"><input type="checkbox" value="Particles" /><span>Particles</span></label>
+            <label class="check-item"><input type="checkbox" value="Soft Bodies" /><span>Soft Bodies</span></label>
+            <label class="check-item"><input type="checkbox" value="Crowd" /><span>Crowd</span></label>
+            <label class="check-item"><input type="checkbox" value="Abstract" /><span>Abstract</span></label>
+            <label class="check-item"><input type="checkbox" value="Motion Graphics" /><span>Motion Graphics</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Where do you plan to use MiLES?<span class="req">*</span></span>
+          <div class="check-stack" id="plannedUsageGroup">
+            <label class="check-item"><input type="checkbox" value="Personal / R&D Projects" /><span>Personal / R&amp;D Projects</span></label>
+            <label class="check-item"><input type="checkbox" value="Freelance / Client Work" /><span>Freelance / Client Work</span></label>
+            <label class="check-item"><input type="checkbox" value="Film / Feature Movies" /><span>Film / Feature Movies</span></label>
+            <label class="check-item"><input type="checkbox" value="Commercials / Advertising" /><span>Commercials / Advertising</span></label>
+            <label class="check-item"><input type="checkbox" value="Music Videos / Broadcast" /><span>Music Videos / Broadcast</span></label>
+            <label class="check-item"><input type="checkbox" value="Game Dev / Cinematics" /><span>Game Dev / Cinematics</span></label>
+            <label class="check-item"><input type="checkbox" id="otherCheckbox" value="Other" /><span>Other</span></label>
+          </div>
+          <input id="otherText" name="planned_usage_other" type="text" class="other-input" placeholder="Specify other use case..." />
+        </div>
+
+        <div id="page1Error" class="error-msg">Please complete all required fields and select at least one option in each checklist.</div>
+
+        <div class="actions">
+          <button type="button" id="nextBtn" class="btn">Next &rarr;</button>
+        </div>
+      </section>
+
+      <!-- PAGE 2: SIGN-UP AGREEMENT -->
+      <section id="page-2" class="page">
+        <div class="agreement-box">
+          <h2>MILES Beta: Sign-up Agreement</h2>
+          <p>By sending this form, you confirm that:</p>
+          <p><strong>1. Your details are true.</strong> You are at least 18 years old, and the details you give here are your own and correct.</p>
+          <p><strong>2. The place is personal.</strong> If you are accepted, the beta place is for you only. You cannot pass it on to another person or a company.</p>
+          <p><strong>3. Applying is not a guarantee.</strong> We choose testers ourselves and may not accept every application. If we don't accept you, we may not reply.</p>
+          <p><strong>4. Your system.</strong> You use Windows 10 or 11 (64-bit), Blender 5.2 or newer and an NVIDIA graphics card, and you are willing to report problems and give feedback.</p>
+          <p><strong>5. The full agreement comes later.</strong> If you are accepted, MILES shows the full Beta Test Agreement the first time it starts. You must accept it to use the beta. It includes these rules:</p>
+          <ul>
+            <li>Never share the software, your licence file or your download link.</li>
+            <li>Your build is marked with your tester ID.</li>
+            <li>MILES checks in online to confirm your licence.</li>
+          </ul>
+          <p><strong>6. Your data.</strong> We use the details in this form only to run the beta: to choose testers, send you builds and contact you about the beta. We never sell or share them. We delete them when the beta ends, or sooner if you ask us at <a href="mailto:admin.miles.fx@gmail.com" style="color:#8ab88a;">admin.miles.fx@gmail.com</a>.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Agreement<span class="req">*</span></span>
+          <div class="check-stack">
+            <label class="check-item">
+              <input type="checkbox" id="agreeTerms" name="agreed_to_terms" value="Yes" required />
+              <span>I have read and agree to the above.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="agreeEmail" name="agreed_to_emails" value="Yes" required />
+              <span>I agree that MilES-FX may email me about the beta.</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="page2Error" class="error-msg">Please check both agreement boxes before submitting.</div>
+
+        <div class="actions">
+          <button type="button" id="backBtn" class="btn btn-secondary">&larr; Back</button>
+          <button type="submit" id="submitBtn" class="btn">Submit Application</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- PAGE 3: THANK YOU -->
+    <section id="page-3" class="page">
+      <h1>Application Received</h1>
+      <p style="margin-bottom: 12px;">Thanks for applying to the MiLES-FX Early Beta!</p>
+      <p style="color: var(--text-muted); margin-bottom: 16px;">
+        We are reviewing applications in waves. If approved, your custom beta build and demo scenes will be sent directly to your email.
+      </p>
+      <p style="font-size: 14.5px;">In the meantime, we’d really appreciate it if you follow MiLES across our platforms:</p>
+      <div class="socials">
+        <a href="https://www.youtube.com/@MilES_FX_01" target="_blank" rel="noopener">YouTube: youtube.com/@MilES_FX_01</a>
+        <a href="https://www.instagram.com/admin.miles.fx" target="_blank" rel="noopener">Instagram: instagram.com/admin.miles.fx</a>
+        <a href="https://x.com/_MilES_FX" target="_blank" rel="noopener">X: x.com/_MilES_FX</a>
+        <a href="https://www.reddit.com/user/MilES-FX" target="_blank" rel="noopener">Reddit: reddit.com/user/MilES-FX</a>
+      </div>
+      <p style="font-size: 14px; color: var(--text-muted);">
+        Sharing or reposting our updates with your fellow Blender artists is always hugely appreciated—it helps more people discover MiLES and helps us shape it into an even better tool.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL below:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzITY0pb08myNcgJFdBO7ztZQeEb-IjYY-1oMtkC4PZVifrRfvTrYqfhLQEO6o4OJ25JQ/exec";
+
+    const page1 = document.getElementById("page-1");
+    const page2 = document.getElementById("page-2");
+    const page3 = document.getElementById("page-3");
+    const page1Error = document.getElementById("page1Error");
+    const page2Error = document.getElementById("page2Error");
+    const otherCheckbox = document.getElementById("otherCheckbox");
+    const otherText = document.getElementById("otherText");
+
+    otherCheckbox.addEventListener("change", () => {
+      otherText.style.display = otherCheckbox.checked ? "block" : "none";
+      if (!otherCheckbox.checked) otherText.value = "";
+    });
+
+    function getCheckedValues(containerId) {
+      return Array.from(document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`))
+        .map((cb) => cb.value);
+    }
+
+    function showPage1Error(message, focusTarget) {
+      page1Error.textContent = message;
+      page1Error.style.display = "block";
+      if (focusTarget) {
+        focusTarget.focus({ preventScroll: true });
+        focusTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const portfolio = document.getElementById("portfolio");
+      const gpu = document.getElementById("gpu");
+      const osSelected = document.querySelector('input[name="os"]:checked');
+      const blenderSelected = document.querySelector('input[name="blender_version"]:checked');
+      const useCases = getCheckedValues("useCaseGroup");
+      const plannedUsage = getCheckedValues("plannedUsageGroup");
+
+      if (!name.value.trim()) {
+        showPage1Error("Please enter your Name.", name);
+        return;
+      }
+
+      if (!email.value.trim()) {
+        showPage1Error("Please enter your Email Address.", email);
+        return;
+      }
+
+      if (!email.checkValidity()) {
+        showPage1Error("Please enter a valid Email Address (e.g. name@example.com).", email);
+        return;
+      }
+
+      if (!portfolio.value.trim()) {
+        showPage1Error("Please enter your Portfolio / Social Media Link.", portfolio);
+        return;
+      }
+
+      if (!osSelected) {
+        showPage1Error(
+          "Please select an Operating System.",
+          document.querySelector('input[name="os"]')
+        );
+        return;
+      }
+
+      if (!gpu.value.trim()) {
+        showPage1Error("Please enter your GPU Model.", gpu);
+        return;
+      }
+
+      if (!blenderSelected) {
+        showPage1Error(
+          "Please select a Blender Version.",
+          document.querySelector('input[name="blender_version"]')
+        );
+        return;
+      }
+
+      if (useCases.length === 0) {
+        showPage1Error(
+          "Please select at least one Primary Use Case.",
+          document.querySelector('#useCaseGroup input[type="checkbox"]')
+        );
+        return;
+      }
+
+      if (plannedUsage.length === 0) {
+        showPage1Error(
+          'Please select at least one option for "Where do you plan to use MiLES?".',
+          document.querySelector('#plannedUsageGroup input[type="checkbox"]')
+        );
+        return;
+      }
+
+      page1Error.style.display = "none";
+      document.getElementById("hiddenUseCase").value = useCases.join(", ");
+      document.getElementById("hiddenPlannedUsage").value = plannedUsage.join(", ");
+
+      page1.classList.remove("active");
+      page2.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      page2.classList.remove("active");
+      page1.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("betaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const agreeTermsEl = document.getElementById("agreeTerms");
+      const agreeEmailEl = document.getElementById("agreeEmail");
+      const agreeTerms = agreeTermsEl.checked;
+      const agreeEmail = agreeEmailEl.checked;
+
+      if (!agreeTerms || !agreeEmail) {
+        page2Error.textContent = "Please check both agreement boxes before submitting.";
+        page2Error.style.display = "block";
+        (!agreeTerms ? agreeTermsEl : agreeEmailEl).focus();
+        return;
+      }
+
+      if (!SCRIPT_URL || SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        page2Error.textContent = "Form backend is not configured yet (missing SCRIPT_URL).";
+        page2Error.style.display = "block";
+        return;
+      }
+
+      page2Error.style.display = "none";
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      const useCases = getCheckedValues("useCaseGroup");
+      const plannedUsage = getCheckedValues("plannedUsageGroup");
+
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        portfolio: document.getElementById("portfolio").value.trim(),
+        os: document.querySelector('input[name="os"]:checked').value,
+        gpu: document.getElementById("gpu").value.trim(),
+        blender_version: document.querySelector('input[name="blender_version"]:checked').value,
+        primary_use_case: useCases.join(", "),
+        planned_usage: plannedUsage.join(", "),
+        planned_usage_other: otherCheckbox.checked ? otherText.value.trim() : "",
+        agreed_to_terms: "Yes",
+        agreed_to_emails: "Yes",
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      })
+        .then(async (res) => {
+          if (!res.ok) throw new Error("Network error");
+          const text = await res.text();
+          try {
+            const data = JSON.parse(text);
+            if (data.status === "error") throw new Error(data.message || "Script error");
+          } catch (parseErr) {
+            if (parseErr instanceof SyntaxError) {
+              // Non-JSON 200 OK response; treat as success
+            } else {
+              throw parseErr;
+            }
+          }
+          page2.classList.remove("active");
+          page3.classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        })
+        .catch(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Application";
+          page2Error.textContent = "Submission failed—please try again or email admin.miles.fx@gmail.com.";
+          page2Error.style.display = "block";
+        });
+    });
+  </script>
+</body>
+</html>
